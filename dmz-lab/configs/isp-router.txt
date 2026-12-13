@@ -1,0 +1,14 @@
+! ISP-Router (Cisco 2911) - stands in for the Internet
+enable
+configure terminal
+hostname ISP-Router
+interface GigabitEthernet0/0
+ description To Toledo-Firewall outside interface
+ ip address 203.0.113.1 255.255.255.248
+ no shutdown
+interface GigabitEthernet0/1
+ description To Internet-PC
+ ip address 198.51.100.1 255.255.255.0
+ no shutdown
+end
+write memory

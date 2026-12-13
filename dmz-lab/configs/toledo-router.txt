@@ -1,0 +1,18 @@
+! Toledo-Router (Cisco 2911)
+enable
+configure terminal
+hostname Toledo-Router
+interface GigabitEthernet0/0
+ description To Toledo-Firewall inside interface
+ ip address 172.16.0.2 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/1
+ description Toledo staff LAN
+ ip address 10.1.10.1 255.255.255.0
+ no shutdown
+interface GigabitEthernet0/2
+ description Private WAN to WAN-Switch (three-site layout)
+ no shutdown
+ip route 0.0.0.0 0.0.0.0 172.16.0.1
+end
+write memory

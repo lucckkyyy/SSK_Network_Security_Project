@@ -1,0 +1,12 @@
+! Napoleon-Router (Cisco 2911) - layout only, interfaces brought up so the links show green
+enable
+configure terminal
+hostname Napoleon-Router
+interface GigabitEthernet0/0
+ description To Napoleon-Switch
+ no shutdown
+interface GigabitEthernet0/1
+ description Private WAN to WAN-Switch
+ no shutdown
+end
+write memory
